@@ -60,29 +60,40 @@ dl div{display:block;text-align:center}dt{width:auto}dd{min-width:0;margin:6px a
 .cta{padding:36px 16px}.btn{display:block;text-align:center}
 #contact>p{overflow-wrap:anywhere}
 }
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 100px)}
+.menu{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--line);margin-top:0}
+.menu a{color:var(--text);text-decoration:none;font-size:.95rem}.menu a:hover{color:var(--head)}
+.menu{align-items:center}.menu .theme{position:absolute;top:8px;right:12px;margin:0;padding:4px 12px}
+@media(min-width:900px){.menu{padding:12px 160px}}
+@media(max-width:899px){.menu{padding-top:48px}html{scroll-padding-top:120px}}
+@media(max-width:600px){.menu{gap:4px 14px}.hero{padding-top:40px}}
+.menu a+a{border-left:1px solid var(--line);padding-left:12px}
+.menu{column-gap:12px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<nav class="menu" aria-label="Разделы"><a href="#about">Обо мне</a><a href="#works">Работы</a><a href="#services">Услуги</a><a href="#process">Этапы</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a><button class="theme" type="button" id="theme">Тёмная тема</button></nav>
 <main>
 <section class="hero">
 <h1>Монтирую экспертные reels</h1>
 
 </section>
-<section class="about">
+<section class="about" id="about">
 <div><h2>Обо мне</h2>
 <p>Меня зовут Роман. Помогаю экспертам превращать отснятый материал в короткие ролики до минуты. Монтирую в Premiere Pro и After Effects.</p>
 <a class="btn" style="margin-top:28px" href="https://telegram.me/Y7NXS" target="_blank" rel="noopener">Написать мне</a></div>
 <div class="photo"><img src="https://sun9-54.vkuserphoto.ru/s/v1/ig2/iUEG-lnmrn7PpCMNAjg-TnT6I7R4DzV23aDeGoc7ufjzQSHxd01H04zN31RPQ4ySUevkOOrwTRH7BYfO7Rj40nXV5ulPFw.jpg?quality=95&amp;as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1254x1254&amp;from=bu&amp;u=BFp1yjON4PEnS4crbsZmNRmEQG6IqQdj72vhRU533BA&amp;cs=1080x0" alt="Роман" onerror="this.replaceWith('Здесь будет фото')"></div>
 </section>
-<section>
-<h2>Короткий Вертикальный Контент</h2>
+<section id="works">
+<h2>Вертикальный Контент</h2>
 <div class="works">
 <figure class="work"><video src="videos/1.mp4" controls playsinline preload="metadata" style="width:100%;aspect-ratio:9/16"></video><figcaption>Экспертный reels</figcaption></figure>
 <figure class="work"><video src="videos/2.mp4" controls playsinline preload="metadata" style="width:100%;aspect-ratio:9/16"></video><figcaption>Разговорный ролик</figcaption></figure>
 <figure class="work"><video src="videos/3.mp4" controls playsinline preload="metadata" style="width:100%;aspect-ratio:9/16"></video><figcaption>Ролик для фитнес-тренера</figcaption></figure>
 </div>
 </section>
-<section>
+<section id="services">
 <h2>Что делаю</h2>
 <dl>
 <div><dt>Монтаж reels</dt><dd>Отбираю лучшие дубли, убираю паузы и оговорки, выстраиваю динамичное начало и ритм. Добавляю музыку и звуковые эффекты, выравниваю громкость голоса.</dd></div>
@@ -94,7 +105,7 @@ dl div{display:block;text-align:center}dt{width:auto}dd{min-width:0;margin:6px a
 <div><dt>Перебивки</dt><dd>Подбираю дополнительные кадры и изображения, которые иллюстрируют слова спикера.</dd></div>
 </dl>
 </section>
-<section>
+<section id="process">
 <h2>Как проходит работа</h2>
 <ol class="steps">
 <li>Вы присылаете исходники и примеры роликов, которые нравятся.</li>
@@ -104,7 +115,7 @@ dl div{display:block;text-align:center}dt{width:auto}dd{min-width:0;margin:6px a
 <li>Отдаю готовый ролик в вертикальном формате 9:16, готовый к публикации.</li>
 </ol>
 </section>
-<section>
+<section id="faq">
 <h2>Частые вопросы</h2>
 <details><summary>Сколько времени занимает монтаж?</summary><p>Обычно 2–3 дня на один ролик. Точный срок зависит от сложности, договариваемся заранее.</p></details>
 <details><summary>Сколько правок входит?</summary><p>Два круга правок. Дополнительные обсуждаем отдельно.</p></details>
@@ -124,7 +135,7 @@ dl div{display:block;text-align:center}dt{width:auto}dd{min-width:0;margin:6px a
 <p>Telegram: <a href="https://telegram.me/Y7NXS" target="_blank" rel="noopener">@Y7NXS</a><br>Instagram: <a href="https://www.instagram.com/y7nxxs/?hl=ru" target="_blank" rel="noopener">@y7nxxs</a><br>Почта: <a href="mailto:k1rolan1233@gmail.com">k1rolan1233@gmail.com</a></p>
 </section>
 </main>
-<button class="theme" type="button" id="theme">Тёмная тема</button>
+
 <script>
 (function(){var r=document.documentElement,b=document.getElementById('theme');
 function set(t){r.dataset.theme=t;b.textContent=t==='dark'?'Светлая тема':'Тёмная тема'}
