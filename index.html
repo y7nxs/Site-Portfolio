@@ -70,10 +70,19 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px)
 .menu a+a{border-left:1px solid var(--line);padding-left:12px}
 .menu{column-gap:12px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.burger{display:none}
+@media(max-width:600px){
+html{scroll-padding-top:70px}
+.menu{flex-direction:column;align-items:stretch;gap:0;padding:8px 16px;min-height:52px}
+.menu .burger{display:block;align-self:flex-start;background:none;border:0;color:var(--text);font-size:1.5rem;line-height:36px;padding:0 8px;cursor:pointer}
+.menu a{display:none;text-align:center;padding:12px 0}
+.menu a+a{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+.menu.open a{display:block}
+}
 </style>
 </head>
 <body>
-<nav class="menu" aria-label="Разделы"><a href="#about">Обо мне</a><a href="#works">Работы</a><a href="#services">Услуги</a><a href="#process">Этапы</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a><button class="theme" type="button" id="theme">Тёмная тема</button></nav>
+<nav class="menu" aria-label="Разделы"><button class="burger" type="button" aria-label="Меню" aria-expanded="false">☰</button><a href="#about">Обо мне</a><a href="#works">Работы</a><a href="#services">Услуги</a><a href="#process">Этапы</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a><button class="theme" type="button" id="theme">Тёмная тема</button></nav>
 <main>
 <section class="hero">
 <h1>Монтирую экспертные reels</h1>
@@ -142,6 +151,12 @@ function set(t){r.dataset.theme=t;b.textContent=t==='dark'?'Светлая те�
 var t='light';try{t=localStorage.getItem('theme')||t}catch(e){}
 set(t);
 b.onclick=function(){var n=r.dataset.theme==='dark'?'light':'dark';set(n);try{localStorage.setItem('theme',n)}catch(e){}}})();
+</script>
+<script>
+(function(){var m=document.querySelector('.menu'),b=m.querySelector('.burger');
+function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰'}
+b.onclick=function(){set(!m.classList.contains('open'))};
+m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false)})})})();
 </script>
 </body>
 </html>
