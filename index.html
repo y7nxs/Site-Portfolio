@@ -53,7 +53,8 @@ h2{text-align:center}
 .theme{position:fixed;top:0;right:12px;margin-top:calc(env(safe-area-inset-top,0px) + 12px);z-index:5;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font:inherit;font-size:.9rem;cursor:pointer}
 @media(max-width:600px){
 main{padding:0 16px}section{padding:48px 0}.hero{padding:84px 0 36px}
-.works{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.works{grid-template-columns:minmax(0,280px);justify-content:center;gap:24px}
+.about{gap:20px}.about>div:first-child{display:contents}.about .photo{order:1;max-width:200px}.about a.btn{order:2;margin-top:4px!important}
 dl div{display:block;text-align:center}dt{width:auto}dd{min-width:0;margin:6px auto 0}
 .about{text-align:center}.about p{margin:auto}
 .cta{padding:36px 16px}.btn{display:block;text-align:center}
