@@ -9,7 +9,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0d1016;--panel:#161b24;--text:#e9ecf1;--mute:#8d96a5;--line:#262d39;--head:#7aa2ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:inherit;margin:0}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 45% at 85% 8%,rgba(122,162,255,.22),transparent 70%),radial-gradient(55% 45% at 5% 75%,rgba(139,92,246,.16),transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 64px),var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 45% at 85% 8%,rgba(122,162,255,.22),transparent 70%),radial-gradient(55% 45% at 5% 75%,rgba(139,92,246,.16),transparent 70%),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 64px),var(--bg)}
 html{background:var(--bg)}
 body{color:var(--text);font:400 1rem/1.6 Onest,system-ui,sans-serif}
 main{max-width:920px;margin:auto;padding:0 24px}
@@ -45,6 +45,20 @@ details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointe
 .badge{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:6px 16px;color:var(--mute);font-size:.9rem}
 .badge::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:8px}
 #contact>p{text-align:center;margin:auto}
+figcaption{text-align:center}
+/* themes */
+:root{color-scheme:light;--bg:#f6f7f9;--panel:#fff;--text:#141820;--mute:#596273;--line:#dde1e8;--head:#2f5fd6;--grid:rgba(20,24,32,.05)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1016;--panel:#161b24;--text:#e9ecf1;--mute:#8d96a5;--line:#262d39;--head:#7aa2ff;--grid:rgba(255,255,255,.045)}
+h2{text-align:center}
+.theme{position:fixed;top:0;right:12px;margin-top:calc(env(safe-area-inset-top,0px) + 12px);z-index:5;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font:inherit;font-size:.9rem;cursor:pointer}
+@media(max-width:600px){
+main{padding:0 16px}section{padding:48px 0}.hero{padding:84px 0 36px}
+.works{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+dl div{display:block;text-align:center}dt{width:auto}dd{min-width:0;margin:6px auto 0}
+.about{text-align:center}.about p{margin:auto}
+.cta{padding:36px 16px}.btn{display:block;text-align:center}
+#contact>p{overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body>
@@ -60,7 +74,7 @@ details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointe
 <div class="photo"><img src="https://sun9-54.vkuserphoto.ru/s/v1/ig2/iUEG-lnmrn7PpCMNAjg-TnT6I7R4DzV23aDeGoc7ufjzQSHxd01H04zN31RPQ4ySUevkOOrwTRH7BYfO7Rj40nXV5ulPFw.jpg?quality=95&amp;as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1254x1254&amp;from=bu&amp;u=BFp1yjON4PEnS4crbsZmNRmEQG6IqQdj72vhRU533BA&amp;cs=1080x0" alt="Роман" onerror="this.replaceWith('Здесь будет фото')"></div>
 </section>
 <section>
-<h2>Короткий вертикальный контент</h2>
+<h2>Короткий Вертикальный Контент</h2>
 <div class="works">
 <figure class="work"><video src="videos/1.mp4" controls playsinline preload="metadata" style="width:100%;aspect-ratio:9/16"></video><figcaption>Экспертный reels</figcaption></figure>
 <figure class="work"><video src="videos/2.mp4" controls playsinline preload="metadata" style="width:100%;aspect-ratio:9/16"></video><figcaption>Разговорный ролик</figcaption></figure>
@@ -109,5 +123,13 @@ details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointe
 <p>Telegram: <a href="https://telegram.me/Y7NXS" target="_blank" rel="noopener">@Y7NXS</a><br>Instagram: <a href="https://www.instagram.com/y7nxxs/?hl=ru" target="_blank" rel="noopener">@y7nxxs</a><br>Почта: <a href="mailto:k1rolan1233@gmail.com">k1rolan1233@gmail.com</a></p>
 </section>
 </main>
+<button class="theme" type="button" id="theme">Тёмная тема</button>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('theme');
+function set(t){r.dataset.theme=t;b.textContent=t==='dark'?'Светлая тема':'Тёмная тема'}
+var t='light';try{t=localStorage.getItem('theme')||t}catch(e){}
+set(t);
+b.onclick=function(){var n=r.dataset.theme==='dark'?'light':'dark';set(n);try{localStorage.setItem('theme',n)}catch(e){}}})();
+</script>
 </body>
 </html>
